@@ -353,3 +353,244 @@ em.serif {
 ::-webkit-scrollbar-thumb {
   background: var(--border2);
 }
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE
+   The prototype was authored desktop-first with inline styles, so
+   most overrides below need !important to win against the inline
+   layer. Breakpoints: 1024 (tablet), 768 (large phone), 480 (phone).
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  nav {
+    padding: 18px 28px !important;
+  }
+  nav.scrolled {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .nav-links {
+    gap: 24px !important;
+  }
+
+  /* Generic section padding shrink */
+  section {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  section#hero {
+    padding: 110px 28px 60px !important;
+  }
+
+  /* Hero: stack the two columns */
+  section#hero {
+    grid-template-columns: 1fr !important;
+    gap: 56px !important;
+  }
+  section#hero > div:first-child {
+    padding-right: 0 !important;
+  }
+
+  /* Stats: 2x2 */
+  section#hero + div {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  section#hero + div > div {
+    padding: 28px 28px !important;
+    border-right: none !important;
+  }
+  section#hero + div > div:nth-child(odd) {
+    border-right: 1px solid var(--border) !important;
+  }
+  section#hero + div > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  /* About: stack */
+  section#about {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+  }
+
+  /* CTA: stack */
+  section#contact > div {
+    grid-template-columns: 1fr !important;
+    gap: 56px !important;
+  }
+
+  /* Tour shell: stack the 3-col grid */
+  .tour-grid {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+  }
+  .tour-grid > div:nth-child(1) {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    max-height: 220px;
+  }
+  .tour-grid > div:nth-child(2) {
+    height: 380px;
+  }
+  .tour-grid > div:nth-child(3) {
+    border-left: none !important;
+    border-top: 1px solid var(--border) !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 14px !important;
+  }
+
+  /* Feature strip: 2x2 */
+  .feature-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .feature-strip > div {
+    border-right: none !important;
+  }
+  .feature-strip > div:nth-child(odd) {
+    border-right: 1px solid var(--border) !important;
+  }
+  .feature-strip > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  footer {
+    padding: 32px 28px !important;
+  }
+}
+
+/* ── Phone ── */
+@media (max-width: 768px) {
+  nav {
+    padding: 14px 18px !important;
+  }
+  /* Hide top-nav links to give room to the logo + theme + CTA */
+  .nav-links {
+    display: none !important;
+  }
+
+  section {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  section#hero {
+    padding: 100px 20px 48px !important;
+    min-height: auto !important;
+  }
+
+  /* Section headers: collapse the row layouts that put text right */
+  section#work > div:first-child,
+  section#virtual-tours > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px;
+  }
+  section#work > div:first-child > div:last-child,
+  section#virtual-tours > div:first-child > p {
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+
+  /* Hero photo grid: 2 cols */
+  section#hero > div:last-child {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Stats: still 2x2 (already set above) but tighter padding */
+  section#hero + div > div {
+    padding: 22px 20px !important;
+  }
+  section#hero + div > div span:first-child {
+    font-size: 34px !important;
+  }
+
+  /* Portfolio masonry already drops to 1 col at 560px via existing rule */
+
+  /* CTA form padding */
+  section#contact > div > div:last-child {
+    padding: 32px 22px !important;
+  }
+  /* CTA form: name/email row stacks */
+  section#contact form > div:nth-of-type(2) {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Tour shell tweaks for phones */
+  .tour-grid > div:nth-child(2) {
+    height: 320px;
+  }
+
+  /* Footer stacks */
+  footer {
+    flex-direction: column !important;
+    gap: 18px;
+    align-items: flex-start !important;
+    padding: 28px 20px !important;
+  }
+  footer > div:last-child {
+    flex-wrap: wrap;
+    gap: 18px !important;
+  }
+}
+
+/* ── Small phone ── */
+@media (max-width: 480px) {
+  /* Hero photos: single column */
+  section#hero > div:last-child {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stats: single column */
+  section#hero + div {
+    grid-template-columns: 1fr !important;
+  }
+  section#hero + div > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  section#hero + div > div:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Filter tabs wrap nicely (already flex-wrap); shrink */
+  .filter-tab {
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+
+  /* Feature strip: 1 column */
+  .feature-strip {
+    grid-template-columns: 1fr !important;
+  }
+  .feature-strip > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .feature-strip > div:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Tour: hide noisy header chrome on tiny screens */
+  .tour-shell > div:first-child > div:last-child > span:last-child {
+    display: none;
+  }
+  .tour-shell > div:last-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px;
+  }
+
+  /* Headline scale already uses clamp(); nudge body padding only */
+  section#testimonials {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .quote-mark {
+    font-size: 72px !important;
+    top: -10px !important;
+  }
+}

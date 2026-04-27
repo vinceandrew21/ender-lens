@@ -132,7 +132,7 @@ export default function VirtualTour() {
       </div>
 
       <div
-        className="reveal"
+        className="reveal tour-shell"
         style={{ border: '1px solid var(--border)', overflow: 'hidden', background: 'var(--bg2)' }}
       >
         <div
@@ -179,7 +179,10 @@ export default function VirtualTour() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr 160px', height: 540 }}>
+        <div
+          className="tour-grid"
+          style={{ display: 'grid', gridTemplateColumns: '200px 1fr 160px', height: 540 }}
+        >
           <div style={{ borderRight: '1px solid var(--border)', overflow: 'auto' }}>
             <div
               style={{
@@ -730,6 +733,7 @@ export default function VirtualTour() {
       </div>
 
       <div
+        className="feature-strip"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',

@@ -37,7 +37,7 @@ export default function Navbar({ onBook }: NavbarProps) {
         </span>
       </div>
 
-      <div style={{ display: 'flex', gap: 40, alignItems: 'center' }}>
+      <div className="nav-links" style={{ display: 'flex', gap: 40, alignItems: 'center' }}>
         {links.map((l) => (
           <a
             key={l}
@@ -66,24 +66,22 @@ export default function Navbar({ onBook }: NavbarProps) {
           aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           style={{
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             background: 'transparent',
-            border: '1px solid var(--border)',
-            color: 'var(--text-muted)',
+            border: '1px solid var(--border2)',
+            color: 'var(--text)',
             cursor: 'pointer',
             transition: 'all 0.2s',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = 'var(--text)';
             e.currentTarget.style.borderColor = 'var(--text-muted)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.color = 'var(--text-muted)';
-            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.borderColor = 'var(--border2)';
           }}
         >
           {theme === 'light' ? (
