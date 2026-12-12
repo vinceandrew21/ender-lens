@@ -1,0 +1,35 @@
+{
+  "name": "ender-lens-be",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "prisma generate && tsc",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "db:push": "prisma db push",
+    "db:seed": "tsx scripts/seed.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@hono/zod-validator": "^0.9.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-auth": "^1.7.30",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.1",
+    "nanoid": "^6.0.2",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "prisma": "7.10.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

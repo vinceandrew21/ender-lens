@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---- Better Auth ----
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("verification")
+}
+
+// ---- Studio ----
+
+// One studio today; every project carries studioId so other photographers can join later.
+model Studio {
+  id       String    @id @default(cuid())
+  name     String
+  projects Project[]
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  studioId     String
+  studio       Studio   @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  slug         String   @unique
+  title        String
+  clientName   String?
+  // Private: never sent on portfolio endpoints.
+  address      String?
+  city         String?
+  propertyType String?
+  description  String?
+  coverUrl     String?
+  floorplanUrl String?
+  // Unguessable link sent to the client.
+  shareToken   String   @unique
+  published    Boolean  @default(false)
+  // Client agreed to show this home in the public portfolio.
+  inPortfolio  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  photos       Photo[]
+  scenes       Scene[]
+}
+
+model Photo {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  caption   String?
+  sort      Int     @default(0)
+}
+
+model Scene {
+  id        String    @id @default(cuid())
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name      String
+  imageUrl  String
+  sort      Int       @default(0)
+  isStart   Boolean   @default(false)
+  // Position on the floor plan, 0..1 of width/height.
+  mapX      Float?
+  mapY      Float?
+  hotspots  Hotspot[] @relation("from")
+  incoming  Hotspot[] @relation("to")
+}
+
+model Hotspot {
+  id            String @id @default(cuid())
+  sceneId       String
+  scene         Scene  @relation("from", fields: [sceneId], references: [id], onDelete: Cascade)
+  targetSceneId String
+  target        Scene  @relation("to", fields: [targetSceneId], references: [id], onDelete: Cascade)
+  yaw           Float
+  pitch         Float
+}
+
+model Inquiry {
+  id            String   @id @default(cuid())
+  name          String
+  contact       String
+  service       String?
+  propertyCity  String?
+  preferredDate String?
+  message       String?
+  status        String   @default("new") // new | contacted | booked | closed
+  createdAt     DateTime @default(now())
+}

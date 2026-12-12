@@ -1,0 +1,144 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Viewer } from "@photo-sphere-viewer/core";
+import { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
+import { VirtualTourPlugin } from "@photo-sphere-viewer/virtual-tour-plugin";
+import { AutorotatePlugin } from "@photo-sphere-viewer/autorotate-plugin";
+import "@photo-sphere-viewer/core/index.css";
+import "@photo-sphere-viewer/markers-plugin/index.css";
+import "@photo-sphere-viewer/virtual-tour-plugin/index.css";
+import type { Scene } from "@/lib/api";
+import { FloorPlan } from "./floor-plan";
+
+type Props = {
+  scenes: Scene[];
+  floorplanUrl?: string | null;
+  className?: string;
+  /** Hide the room list and floor plan, e.g. the small hero preview. */
+  minimal?: boolean;
+  /** Homepage hero: no controls bar, slow drift that pauses while someone looks around. */
+  hero?: boolean;
+  onRoomChange?: (name: string) => void;
+};
+
+export function TourViewer({ scenes, floorplanUrl, className = "", minimal = false, hero = false, onRoomChange }: Props) {
+  const el = useRef<HTMLDivElement>(null);
+  const tour = useRef<VirtualTourPlugin | null>(null);
+  const start = scenes.find((s) => s.isStart) ?? scenes[0];
+  const [current, setCurrent] = useState(start?.id);
+  // Collapsed on phones so the plan does not cover the room.
+  const [showPlan, setShowPlan] = useState(() => window.innerWidth >= 640);
+
+  useEffect(() => {
+    const container = el.current;
+    if (!container || !start) return;
+    let viewer: Viewer | null = null;
+    // Deferred one tick: an instant mount/unmount (React dev double-mount) would otherwise
+    // destroy the tour plugin while it is still loading its first room.
+    const timer = setTimeout(() => {
+      viewer = new Viewer({
+        container,
+        loadingTxt: "Loading room…",
+        navbar: hero ? false : ["zoom", "move", "caption", "fullscreen"],
+        defaultZoomLvl: 20,
+        // Hero: no wheel zoom and no "use Ctrl/two fingers" hints; the page scrolls normally over it.
+        mousewheel: !hero,
+        touchmoveTwoFingers: false,
+        plugins: [
+          ...(hero
+            ? [[AutorotatePlugin, { autorotateSpeed: "0.6rpm", autostartDelay: 1500, autostartOnIdle: true, autorotatePitch: "-2deg" }] as [typeof AutorotatePlugin, object]]
+            : []),
+          MarkersPlugin,
+          [
+            VirtualTourPlugin,
+            {
+              positionMode: "manual",
+              renderMode: "3d",
+              startNodeId: start.id,
+              nodes: scenes.map((s) => ({
+                id: s.id,
+                panorama: s.imageUrl,
+                name: s.name,
+                caption: s.name,
+                links: hero ? [] : s.hotspots.map((h) => ({
+                  nodeId: h.targetSceneId,
+                  position: { yaw: h.yaw, pitch: h.pitch },
+                })),
+              })),
+            },
+          ],
+        ],
+      });
+      const plugin = viewer.getPlugin<VirtualTourPlugin>(VirtualTourPlugin);
+      plugin.addEventListener("node-changed", (e) => {
+        setCurrent(e.node.id);
+        onRoomChange?.(e.node.name ?? "");
+      });
+      tour.current = plugin;
+    });
+    return () => {
+      clearTimeout(timer);
+      tour.current = null;
+      viewer?.destroy();
+    };
+    // Rebuild only when the tour itself changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scenes]);
+
+  const go = (id: string) => tour.current?.setCurrentNode(id);
+
+  if (!start) {
+    return (
+      <div
+        className={`grid place-items-center bg-night text-white/60 ${className}`}
+      >
+        No 360 rooms yet
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative overflow-hidden bg-night ${className}`}>
+      <div ref={el} className="absolute inset-0" />
+      {!minimal && (
+        <>
+          <nav
+            aria-label="Rooms"
+            className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] gap-1.5 overflow-x-auto"
+          >
+            {scenes.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => go(s.id)}
+                aria-current={s.id === current}
+                className="shrink-0 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-black/75 aria-[current=true]:bg-white aria-[current=true]:text-black"
+              >
+                {s.name}
+              </button>
+            ))}
+          </nav>
+          {floorplanUrl && (
+            <div className="absolute bottom-14 right-3 z-10 w-40 sm:w-56">
+              <button
+                onClick={() => setShowPlan((v) => !v)}
+                className="mb-1.5 ml-auto block rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur"
+              >
+                {showPlan ? "Hide floor plan" : "Floor plan"}
+              </button>
+              {showPlan && (
+                <FloorPlan
+                  url={floorplanUrl}
+                  scenes={scenes}
+                  current={current}
+                  onPick={go}
+                  className="rounded-lg shadow-lg"
+                />
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
