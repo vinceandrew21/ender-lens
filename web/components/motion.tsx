@@ -122,7 +122,15 @@ export function MotionRoot({ children }: { children: React.ReactNode }) {
           gsap.fromTo(
             el,
             { y: 140, rotation: n % 2 ? -10 : 10, scale: 1.08, opacity: 0 },
-            { y: 0, rotation: 0, scale: 1, opacity: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: `top ${100 - n * 6}%`, end: `top ${62 - n * 6}%`, scrub: 0.6 } },
+            {
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              ease: "power3.out",
+              // Timed off the whole cutout, so the note below the photo has landed by the time the cutout is in view.
+              scrollTrigger: { trigger: el.parentElement, start: `top ${95 - n * 4}%`, end: `top ${55 - n * 5}%`, scrub: 0.6 },
+            },
           );
         });
 
