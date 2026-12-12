@@ -1,0 +1,278 @@
+{
+ "/api/public/portfolio": [
+  {
+   "slug": "empty-unit-move-in-ready-demo",
+   "title": "Empty Unit, Move-in Ready",
+   "city": "Malolos, Bulacan",
+   "propertyType": "Condominium",
+   "coverUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/xSxY44ZkT7sn7pVr.jpg",
+   "_count": {
+    "scenes": 3,
+    "photos": 6
+   }
+  },
+  {
+   "slug": "lythwood-family-home-demo",
+   "title": "Lythwood Family Home",
+   "city": "Antipolo, Rizal",
+   "propertyType": "House and lot",
+   "coverUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/czaverAdnpyFWnDa.jpg",
+   "_count": {
+    "scenes": 4,
+    "photos": 8
+   }
+  }
+ ],
+ "/api/public/portfolio/empty-unit-move-in-ready-demo": {
+  "slug": "empty-unit-move-in-ready-demo",
+  "title": "Empty Unit, Move-in Ready",
+  "clientName": null,
+  "city": "Malolos, Bulacan",
+  "propertyType": "Condominium",
+  "description": "Bare unit shot before turnover so buyers can picture their own layout.",
+  "coverUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/xSxY44ZkT7sn7pVr.jpg",
+  "floorplanUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/7MO-eB3BXObLRwfj.png",
+  "photos": [
+   {
+    "id": "cmxjxmc4z000ofgrjwt116kfb",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/PfqYAYAXqSnIFeQi.jpg",
+    "caption": "Living area"
+   },
+   {
+    "id": "cmxjxmc5n000pfgrj3ti15pub",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/7rg2MUg70FHaGfXj.jpg",
+    "caption": "Living area"
+   },
+   {
+    "id": "cmxjxmdw1000rfgrj0odnlo7o",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/J627zna7jx6c-C13.jpg",
+    "caption": "Bedroom"
+   },
+   {
+    "id": "cmxjxmdwq000sfgrjuzugh9wq",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/W-_jLzb3JBiUaAgZ.jpg",
+    "caption": "Bedroom"
+   },
+   {
+    "id": "cmxjxmee6000ufgrjn9c0wrew",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/pHdzFnt9FDy0GOKH.jpg",
+    "caption": "Hallway"
+   },
+   {
+    "id": "cmxjxmeeu000vfgrj7d92cv3a",
+    "url": "/uploads/cmxjxmaic000mfgrjluaoa2mh/knRqrRPSYWyv2TFy.jpg",
+    "caption": "Hallway"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "cmxjxmc4a000nfgrjop8udltg",
+    "name": "Living area",
+    "imageUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/EdU_GkRCIIqyn86b.jpg",
+    "isStart": true,
+    "mapX": 0.2604166666666667,
+    "mapY": 0.6959537572254335,
+    "hotspots": [
+     {
+      "id": "cmxjxmeev000wfgrjw3gqinaa",
+      "targetSceneId": "cmxjxmdvc000qfgrjk8sxl7ql",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmeev000xfgrjjgllsjgp",
+      "targetSceneId": "cmxjxmedj000tfgrjhzhg8fnt",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   },
+   {
+    "id": "cmxjxmdvc000qfgrjk8sxl7ql",
+    "name": "Bedroom",
+    "imageUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/_bckEvmbxwffTbyo.jpg",
+    "isStart": false,
+    "mapX": 0.72,
+    "mapY": 0.3,
+    "hotspots": [
+     {
+      "id": "cmxjxmeew000yfgrj1lyqhc4o",
+      "targetSceneId": "cmxjxmedj000tfgrjhzhg8fnt",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmeew000zfgrjl1550wul",
+      "targetSceneId": "cmxjxmc4a000nfgrjop8udltg",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   },
+   {
+    "id": "cmxjxmedj000tfgrjhzhg8fnt",
+    "name": "Hallway",
+    "imageUrl": "/uploads/cmxjxmaic000mfgrjluaoa2mh/YbaMIULsWmZ7waNw.jpg",
+    "isStart": false,
+    "mapX": 0.72,
+    "mapY": 0.75,
+    "hotspots": [
+     {
+      "id": "cmxjxmeew0010fgrjnws3im4q",
+      "targetSceneId": "cmxjxmc4a000nfgrjop8udltg",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmeex0011fgrj49lviznx",
+      "targetSceneId": "cmxjxmdvc000qfgrjk8sxl7ql",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   }
+  ]
+ },
+ "/api/public/portfolio/lythwood-family-home-demo": {
+  "slug": "lythwood-family-home-demo",
+  "title": "Lythwood Family Home",
+  "clientName": null,
+  "city": "Antipolo, Rizal",
+  "propertyType": "House and lot",
+  "description": "Two-storey family home with a sunlit lounge, a quiet bedroom and a renovated bathroom.",
+  "coverUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/czaverAdnpyFWnDa.jpg",
+  "floorplanUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/MFc908dDNEKhPfQm.png",
+  "photos": [
+   {
+    "id": "cmxjxm7i70003fgrjpt7a7nz3",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/7j9sIrH5xmADcu01.jpg",
+    "caption": "Lounge"
+   },
+   {
+    "id": "cmxjxm7j00004fgrj7ejyi39t",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/Gd6l47ovGLrFF5fc.jpg",
+    "caption": "Lounge"
+   },
+   {
+    "id": "cmxjxm82o0006fgrjcj43y9yx",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/km_myeCfF3DzrnbB.jpg",
+    "caption": "Bedroom"
+   },
+   {
+    "id": "cmxjxm83i0007fgrjvsf55aq7",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/AlhnNeR4lm8CLAIJ.jpg",
+    "caption": "Bedroom"
+   },
+   {
+    "id": "cmxjxm9w10009fgrj1szjovu1",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/LBe5L688jdxYCFnt.jpg",
+    "caption": "Bathroom"
+   },
+   {
+    "id": "cmxjxm9ww000afgrj16tze5jl",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/RJT-HCZVBoCf_dq2.jpg",
+    "caption": "Bathroom"
+   },
+   {
+    "id": "cmxjxmafy000cfgrjns67s8n1",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/Vg-Z1TcqcqEgPo-e.jpg",
+    "caption": "Den"
+   },
+   {
+    "id": "cmxjxmagr000dfgrjpsmx9qmj",
+    "url": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/7jNjo0BJBPE6k4nb.jpg",
+    "caption": "Den"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "cmxjxm7hf0002fgrjvq9y0oge",
+    "name": "Lounge",
+    "imageUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/lZri7AZhjDF7l7GK.jpg",
+    "isStart": true,
+    "mapX": 0.3,
+    "mapY": 0.35,
+    "hotspots": [
+     {
+      "id": "cmxjxmags000efgrjz936jzxi",
+      "targetSceneId": "cmxjxm81x0005fgrjpjo7lbnp",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmagu000ffgrj8k42wgag",
+      "targetSceneId": "cmxjxmaf5000bfgrj07nnb215",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   },
+   {
+    "id": "cmxjxm81x0005fgrjpjo7lbnp",
+    "name": "Bedroom",
+    "imageUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/uWJz4hoyABlZc2Cc.jpg",
+    "isStart": false,
+    "mapX": 0.75,
+    "mapY": 0.3,
+    "hotspots": [
+     {
+      "id": "cmxjxmagv000gfgrj4iqqd28g",
+      "targetSceneId": "cmxjxm9v50008fgrjqebk4cq3",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmagv000hfgrjv84cy3nv",
+      "targetSceneId": "cmxjxm7hf0002fgrjvq9y0oge",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   },
+   {
+    "id": "cmxjxm9v50008fgrjqebk4cq3",
+    "name": "Bathroom",
+    "imageUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/V-O_SOIFjQEEL2l6.jpg",
+    "isStart": false,
+    "mapX": 0.75,
+    "mapY": 0.75,
+    "hotspots": [
+     {
+      "id": "cmxjxmagw000ifgrj9dz3a45d",
+      "targetSceneId": "cmxjxmaf5000bfgrj07nnb215",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmagw000jfgrjh33vlsy1",
+      "targetSceneId": "cmxjxm81x0005fgrjpjo7lbnp",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   },
+   {
+    "id": "cmxjxmaf5000bfgrj07nnb215",
+    "name": "Den",
+    "imageUrl": "/uploads/cmxjxm6o40001fgrjzmc6mqxs/NJgy7Im8HNluZjWf.jpg",
+    "isStart": false,
+    "mapX": 0.3,
+    "mapY": 0.75,
+    "hotspots": [
+     {
+      "id": "cmxjxmagx000kfgrj2y4aff0d",
+      "targetSceneId": "cmxjxm7hf0002fgrjvq9y0oge",
+      "yaw": 0.6,
+      "pitch": -0.25
+     },
+     {
+      "id": "cmxjxmagx000lfgrjrtbtfj7e",
+      "targetSceneId": "cmxjxm9v50008fgrjqebk4cq3",
+      "yaw": -2.4,
+      "pitch": -0.25
+     }
+    ]
+   }
+  ]
+ }
+}
