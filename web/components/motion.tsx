@@ -122,7 +122,8 @@ export function MotionRoot({ children }: { children: React.ReactNode }) {
           gsap.fromTo(
             el,
             { y: 140, rotation: n % 2 ? -10 : 10, scale: 1.08, opacity: 0 },
-            { y: 0, rotation: 0, scale: 1, opacity: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: `top ${100 - n * 6}%`, end: `top ${62 - n * 6}%`, scrub: 0.6 } },
+            // Plays (not scrubbed) as the piece enters, so it is seen landing and is done without extra scrolling.
+            { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.9, delay: n * 0.08, ease: "back.out(1.4)", scrollTrigger: { trigger: el, start: "top 92%", toggleActions: "play none none reverse" } },
           );
         });
 
