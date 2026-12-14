@@ -24,12 +24,12 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {photos.map((p, i) => (
           <li key={p.id}>
-            <button onClick={() => setOpen(i)} className="block aspect-[3/2] w-full overflow-hidden rounded-xl bg-line" aria-label={`Open photo ${i + 1}${p.caption ? `, ${p.caption}` : ""}`}>
+            <button onClick={() => setOpen(i)} className="block aspect-[3/2] w-full overflow-hidden bg-[#fbf8f1] p-1.5 shadow-md" aria-label={`Open photo ${i + 1}${p.caption ? `, ${p.caption}` : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.url} alt={p.caption ?? ""} loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
+              <img src={p.url} alt={p.caption ?? ""} loading="lazy" className="h-full w-full bg-line object-cover transition hover:opacity-90" />
             </button>
           </li>
         ))}

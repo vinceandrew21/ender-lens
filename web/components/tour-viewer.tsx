@@ -112,7 +112,7 @@ export function TourViewer({ scenes, floorplanUrl, className = "", minimal = fal
                 key={s.id}
                 onClick={() => go(s.id)}
                 aria-current={s.id === current}
-                className="shrink-0 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-black/75 aria-[current=true]:bg-white aria-[current=true]:text-black"
+                className="caps shrink-0 bg-black/60 px-3 py-1.5 text-base text-white backdrop-blur transition hover:bg-black/80 aria-[current=true]:bg-e-peri aria-[current=true]:text-e-ink"
               >
                 {s.name}
               </button>
@@ -122,7 +122,7 @@ export function TourViewer({ scenes, floorplanUrl, className = "", minimal = fal
             <div className="absolute bottom-14 right-3 z-10 w-40 sm:w-56">
               <button
                 onClick={() => setShowPlan((v) => !v)}
-                className="mb-1.5 ml-auto block rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur"
+                className="mb-1.5 ml-auto block bg-black/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur"
               >
                 {showPlan ? "Hide floor plan" : "Floor plan"}
               </button>
@@ -132,7 +132,7 @@ export function TourViewer({ scenes, floorplanUrl, className = "", minimal = fal
                   scenes={scenes}
                   current={current}
                   onPick={go}
-                  className="rounded-lg shadow-lg"
+                  className="p-1 shadow-lg"
                 />
               )}
             </div>

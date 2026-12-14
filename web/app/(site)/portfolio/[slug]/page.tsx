@@ -21,10 +21,10 @@ async function Content({ params }: Pick<PageProps<"/portfolio/[slug]">, "params"
       tour={tour}
       eyebrow="Portfolio"
       aside={
-        <div className="rounded-2xl border border-line bg-card p-5">
-          <p className="font-display text-lg">Want this for your property?</p>
-          <p className="mt-1 text-sm text-muted">Photos, 360 tour and floor plan, shot in one visit.</p>
-          <Link href="/book" className="btn-primary mt-4 block rounded-full px-5 py-2.5 text-center font-medium">Book a call</Link>
+        <div className="bg-[#fbf8f1] p-5 text-e-ink shadow-xl">
+          <p className="caps text-4xl">Want this for your property?</p>
+          <p className="mt-3 leading-snug text-e-ink/75">Photos, 360 tour and floor plan, shot in one visit.</p>
+          <Link href="/book" className="caps mt-5 block bg-e-peri px-5 py-3 text-center text-2xl transition-colors hover:bg-e-lilac">Book a call</Link>
         </div>
       }
     />
