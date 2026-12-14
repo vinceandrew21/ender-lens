@@ -3,7 +3,7 @@ import { API_URL, authClient } from "./auth";
 
 // Mirrors web/lib/studio.ts StudioProject, minus what the app doesn't show yet.
 export type Hotspot = { id: string; targetSceneId: string; yaw: number; pitch: number };
-export type Scene = { id: string; name: string; imageUrl: string; isStart: boolean; hotspots: Hotspot[] };
+export type Scene = { id: string; name: string; imageUrl: string; isStart: boolean; mapX: number | null; mapY: number | null; hotspots: Hotspot[] };
 export type Photo = { id: string; url: string };
 export type Project = {
   id: string;
@@ -17,6 +17,7 @@ export type Project = {
   inPortfolio: boolean;
   shareToken: string;
   coverUrl: string | null;
+  floorplanUrl: string | null;
   scenes: Scene[];
   photos: Photo[];
 };

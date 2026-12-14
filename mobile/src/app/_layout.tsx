@@ -55,6 +55,7 @@ export default function RootLayout() {
           <Stack.Screen name="projects/[id]/add-room" options={{ ...sub, title: "ADD ROOM", presentation: "modal", headerLeft: cancel }} />
           <Stack.Screen name="projects/[id]/rooms/[sceneId]" options={{ ...sub, title: "" }} />
           <Stack.Screen name="projects/[id]/capture" options={{ ...sub, title: "CAPTURE", presentation: "fullScreenModal", headerLeft: cancel }} />
+          <Stack.Screen name="projects/[id]/floorplan" options={{ ...sub, title: "FLOOR PLAN" }} />
           <Stack.Screen name="projects/[id]/publish" options={{ ...sub, title: "PUBLISH" }} />
           <Stack.Screen name="projects/[id]/tour" options={{ ...sub, title: "TOUR PREVIEW" }} />
           <Stack.Screen name="projects/[id]/edit" options={{ ...sub, title: "EDIT PROJECT", presentation: "modal", headerLeft: cancel }} />

@@ -25,7 +25,14 @@
       "expo-router",
       "expo-secure-store",
       "expo-font",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose 360 photos, room photos and floor plans for your tours.",
+          "cameraPermission": "Take a photo of a floor plan for the tour."
+        }
+      ]
     ],
     "scheme": "enderlens"
   }

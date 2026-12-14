@@ -2,6 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { FloorPlan } from "@/components/floor-plan";
 import { PanoViewer, type ViewerHandle } from "@/components/pano-viewer";
 import { api, type Project } from "@/lib/api";
 import { colors, fonts } from "@/lib/theme";
@@ -14,6 +15,7 @@ export default function Tour() {
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
   const viewer = useRef<ViewerHandle>(null);
+  const [showPlan, setShowPlan] = useState(true);
 
   useEffect(() => {
     api<Project>(`/api/studio/projects/${id}`).then((p) => {
@@ -30,6 +32,7 @@ export default function Tour() {
     );
 
   const linked = project.scenes.some((x) => x.hotspots.length > 0);
+  const plan = project.floorplanUrl && project.scenes.some((x) => x.mapX != null) ? project.floorplanUrl : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.ink }}>
@@ -43,6 +46,18 @@ export default function Tour() {
         onRoom={setCurrent}
       />
       <SafeAreaView edges={["bottom"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingBottom: 8, gap: 8 }}>
+        {plan && (
+          <View style={{ alignItems: "flex-end", paddingHorizontal: 14, gap: 6 }}>
+            <Pressable accessibilityRole="button" onPress={() => setShowPlan((v) => !v)} style={{ backgroundColor: "rgba(17,17,16,0.7)", paddingHorizontal: 10, paddingVertical: 6 }}>
+              <Label color={colors.cream}>{showPlan ? "Hide plan" : "Floor plan"}</Label>
+            </Pressable>
+            {showPlan && (
+              <View style={{ width: 170, backgroundColor: "#fff", padding: 3 }}>
+                <FloorPlan url={plan} scenes={project.scenes} current={current} onPick={(sid) => viewer.current?.go(sid)} labels={false} />
+              </View>
+            )}
+          </View>
+        )}
         {!linked && <Label color={colors.lilac} style={{ paddingHorizontal: 14 }}>[ No doors yet · add them in each room ]</Label>}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 14 }}>
           {project.scenes.map((x) => {

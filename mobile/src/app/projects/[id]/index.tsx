@@ -1,6 +1,7 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { FloorPlan } from "@/components/floor-plan";
 import { api, fileUrl, upload, type Project } from "@/lib/api";
 import { pickImages } from "@/lib/pick";
 import { colors } from "@/lib/theme";
@@ -120,6 +121,23 @@ export default function ProjectDetail() {
       <Button label="Start capture" onPress={() => router.push(`/projects/${id}/capture`)} />
       <Button label="Add one room" variant="outline" onPress={() => router.push(`/projects/${id}/add-room`)} />
       {project.scenes.length > 0 && <Button label="Preview tour" variant="outline" onPress={() => router.push(`/projects/${id}/tour`)} />}
+
+      <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 18 }}>
+        <Caps size={40}>Floor plan</Caps>
+        <Label style={{ marginBottom: 4 }}>
+          {project.floorplanUrl ? `(${project.scenes.filter((x) => x.mapX != null).length}/${project.scenes.length}) Pinned` : "Optional"}
+        </Label>
+      </View>
+      {project.floorplanUrl ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Edit floor plan" onPress={() => router.push(`/projects/${id}/floorplan`)} style={[s.shadow, { backgroundColor: "#fff", padding: 6 }]}>
+          <View pointerEvents="none">
+            <FloorPlan url={project.floorplanUrl} scenes={project.scenes} labels={false} />
+          </View>
+        </Pressable>
+      ) : (
+        <Text style={s.muted}>Add the layout and pin each room. Clients tap the pins to jump between rooms.</Text>
+      )}
+      <Button label={project.floorplanUrl ? "Edit floor plan" : "Add floor plan"} variant="outline" onPress={() => router.push(`/projects/${id}/floorplan`)} />
 
       <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 18 }}>
         <Caps size={40}>Photos</Caps>
