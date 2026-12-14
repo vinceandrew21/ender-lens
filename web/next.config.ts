@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Dev only: lets phones on the home Wi-Fi open the dev server (e.g. the capture app's "Open" link).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

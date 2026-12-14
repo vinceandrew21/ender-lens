@@ -78,6 +78,7 @@ export default function ProjectDetail() {
       <Ticket bg={project.published ? colors.peri : colors.lilac}>{project.published ? "● Live" : "Draft"}</Ticket>
       <Caps size={52}>{project.title}</Caps>
       {facts !== "" && <Label>{facts}</Label>}
+      <Button label={project.published ? "Share tour" : "Publish"} variant={project.published ? "outline" : "primary"} onPress={() => router.push(`/projects/${id}/publish`)} />
       {project.description && <Text style={s.body}>{project.description}</Text>}
 
       {(project.clientName || project.address) && (

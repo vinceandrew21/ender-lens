@@ -14,6 +14,8 @@ export type Project = {
   propertyType: string | null;
   description: string | null;
   published: boolean;
+  inPortfolio: boolean;
+  shareToken: string;
   coverUrl: string | null;
   scenes: Scene[];
   photos: Photo[];
