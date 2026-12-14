@@ -26,7 +26,13 @@ pnpm dev
 # website (http://localhost:3000)
 cd web
 pnpm install && pnpm dev
+
+# capture app (Expo Go on a phone on the same Wi-Fi as the laptop)
+cd mobile
+pnpm install && pnpm start    # scan the QR code with the iPhone camera
 ```
+
+The app talks to the backend on the laptop that serves it (port 4000), so `be` must be running. Set `EXPO_PUBLIC_API_URL` to point it somewhere else. The 360 viewer is bundled into `mobile/assets/viewer/psv.txt`; rebuild it with `pnpm build:viewer` after updating Photo Sphere Viewer or three.
 
 Studio login: `http://localhost:3000/studio` with `OWNER_EMAIL` / `OWNER_PASSWORD` from `be/.env` (dev default `owner@ender.local` / `enderlens123`). Public sign-up is off; owners are created by the seed script.
 
@@ -44,4 +50,5 @@ Studio login: `http://localhost:3000/studio` with `OWNER_EMAIL` / `OWNER_PASSWOR
 ```bash
 cd be && pnpm typecheck && pnpm test
 cd web && pnpm lint && pnpm build
+cd mobile && pnpm typecheck && pnpm lint
 ```
