@@ -116,7 +116,8 @@ export default function ProjectDetail() {
           )}
         </Pressable>
       ))}
-      <Button label="Add room" onPress={() => router.push(`/projects/${id}/add-room`)} />
+      <Button label="Start capture" onPress={() => router.push(`/projects/${id}/capture`)} />
+      <Button label="Add one room" variant="outline" onPress={() => router.push(`/projects/${id}/add-room`)} />
       {project.scenes.length > 0 && <Button label="Preview tour" variant="outline" onPress={() => router.push(`/projects/${id}/tour`)} />}
 
       <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 18 }}>

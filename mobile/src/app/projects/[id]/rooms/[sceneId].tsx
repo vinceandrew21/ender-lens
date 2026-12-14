@@ -171,7 +171,7 @@ export default function Room() {
               returnKeyType="done"
               maxLength={80}
               accessibilityLabel="Room name"
-              style={[s.input, { fontFamily: fonts.caps, fontSize: 24, textTransform: "uppercase", paddingVertical: 10 }]}
+              style={[s.input, { fontFamily: fonts.caps, fontSize: 24, paddingVertical: 10 }]}
             />
             <Button label={doors.length ? `Add door · ${doors.length} so far` : "Add door"} onPress={() => setAdding("pick-spot")} />
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingBottom: 6 }}>
