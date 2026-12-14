@@ -5,7 +5,7 @@ import { auth } from "../auth.js";
 import { getStudio, prisma } from "../db.js";
 import { hotspotSchema, inquiryStatusSchema, projectSchema, sceneUpdateSchema, slugify } from "../schemas.js";
 import { tourInclude } from "../serialize.js";
-import { saveImage } from "../storage.js";
+import { removeProjectUploads, removeUpload, saveImage } from "../storage.js";
 
 type Vars = { Variables: { studioId: string } };
 
@@ -52,6 +52,7 @@ export const studioRoutes = new Hono<Vars>()
   .delete("/projects/:id", async (c) => {
     if (!(await ownProject(c.req.param("id"), c.var.studioId))) return c.json(notFound, 404);
     await prisma.project.delete({ where: { id: c.req.param("id") } });
+    await removeProjectUploads(c.req.param("id"));
     return c.body(null, 204);
   })
   // Old link stops working; use when a link was sent to the wrong person.
@@ -61,10 +62,15 @@ export const studioRoutes = new Hono<Vars>()
   })
   .post("/projects/:id/:kind{cover|floorplan}", async (c) => {
     const id = c.req.param("id");
-    if (!(await ownProject(id, c.var.studioId))) return c.json(notFound, 404);
+    const project = await ownProject(id, c.var.studioId);
+    if (!project) return c.json(notFound, 404);
     const url = await saveImage((await c.req.parseBody()).file, id);
     const field = c.req.param("kind") === "cover" ? "coverUrl" : "floorplanUrl";
-    return c.json(await prisma.project.update({ where: { id }, data: { [field]: url } }));
+    const updated = await prisma.project.update({ where: { id }, data: { [field]: url } });
+    // The cover can be one of the project's photos or rooms; only drop the old file if nothing else uses it.
+    const old = project[field];
+    if (old && !(await fileInUse(id, old))) await removeUpload(old);
+    return c.json(updated);
   })
 
   // ---- photos ----
@@ -84,6 +90,7 @@ export const studioRoutes = new Hono<Vars>()
     const photo = await prisma.photo.findFirst({ where: { id: c.req.param("id"), project: { studioId: c.var.studioId } } });
     if (!photo) return c.json(notFound, 404);
     await prisma.photo.delete({ where: { id: photo.id } });
+    if (!(await fileInUse(photo.projectId, photo.url))) await removeUpload(photo.url);
     return c.body(null, 204);
   })
 
@@ -116,6 +123,7 @@ export const studioRoutes = new Hono<Vars>()
     const scene = await ownScene(c.req.param("id"), c.var.studioId);
     if (!scene) return c.json(notFound, 404);
     await prisma.scene.delete({ where: { id: scene.id } });
+    if (!(await fileInUse(scene.projectId, scene.imageUrl))) await removeUpload(scene.imageUrl);
     return c.body(null, 204);
   })
   .post("/scenes/:id/hotspots", zValidator("json", hotspotSchema), async (c) => {
@@ -144,6 +152,16 @@ export const studioRoutes = new Hono<Vars>()
 
 function ownProject<I extends object>(id: string, studioId: string, include?: I) {
   return prisma.project.findFirst({ where: { id, studioId }, ...(include ? { include } : {}) });
+}
+
+// A URL can be shared, e.g. the cover set to a room's 360 photo.
+async function fileInUse(projectId: string, url: string) {
+  const [photos, scenes, projects] = await Promise.all([
+    prisma.photo.count({ where: { projectId, url } }),
+    prisma.scene.count({ where: { projectId, imageUrl: url } }),
+    prisma.project.count({ where: { id: projectId, OR: [{ coverUrl: url }, { floorplanUrl: url }] } }),
+  ]);
+  return photos + scenes + projects > 0;
 }
 
 function ownScene(id: string, studioId: string) {

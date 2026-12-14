@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { nanoid } from "nanoid";
 import { env } from "./env.js";
@@ -20,4 +20,24 @@ export async function saveImage(file: unknown, folder: string): Promise<string> 
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
   return `/uploads/${folder}/${name}`;
+}
+
+/** Disk path for an /uploads/... URL, or null if it points anywhere outside the upload folder. */
+export function uploadPath(url: string | null | undefined, root = env.UPLOAD_DIR): string | null {
+  if (!url?.startsWith("/uploads/")) return null;
+  const base = path.resolve(root);
+  const full = path.resolve(base, url.slice("/uploads/".length));
+  return full.startsWith(base + path.sep) ? full : null;
+}
+
+/** Best effort: a missing file is fine, and a failed delete only leaves a stray file, never breaks the request. */
+export async function removeUpload(url: string | null | undefined) {
+  const file = uploadPath(url);
+  if (file) await rm(file, { force: true }).catch((e) => console.error("Couldn't remove upload", file, e));
+}
+
+/** Every file of a project lives in its own folder (saveImage's `folder`), so deleting the project removes the folder. */
+export async function removeProjectUploads(projectId: string) {
+  const dir = uploadPath(`/uploads/${projectId}`);
+  if (dir) await rm(dir, { recursive: true, force: true }).catch((e) => console.error("Couldn't remove uploads", dir, e));
 }

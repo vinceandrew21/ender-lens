@@ -29,3 +29,16 @@ test("public tour never leaks address or share token; client name only on client
   assert.equal(portfolio.clientName, null);
   assert.equal(toPublicTour(p, { withClient: true }).clientName, "Ana");
 });
+
+test("uploadPath only resolves files inside the upload folder", async () => {
+  const { uploadPath } = await import("./storage.js");
+  const path = await import("node:path");
+  const root = path.resolve("uploads");
+  assert.equal(uploadPath("/uploads/p1/a.jpg", "uploads"), path.join(root, "p1", "a.jpg"));
+  assert.equal(uploadPath("/uploads/p1", "uploads"), path.join(root, "p1"));
+  assert.equal(uploadPath("/uploads/../.env", "uploads"), null);
+  assert.equal(uploadPath("/uploads/p1/../../src/app.ts", "uploads"), null);
+  assert.equal(uploadPath("/uploads/", "uploads"), null);
+  assert.equal(uploadPath("https://evil.example/x.jpg", "uploads"), null);
+  assert.equal(uploadPath(null, "uploads"), null);
+});
