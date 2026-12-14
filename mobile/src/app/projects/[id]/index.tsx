@@ -105,7 +105,9 @@ export default function ProjectDetail() {
           {/* Film-strip caption, like the website's photo marquee. */}
           <View style={{ flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 2 }}>
             <Label color="#c9a86a">▸ {String(i + 1).padStart(2, "0")}A</Label>
-            <Label color="#c9a86a">{sc.name}</Label>
+            <Label color="#c9a86a">
+              {sc.name} · {sc.hotspots.length} {sc.hotspots.length === 1 ? "door" : "doors"}
+            </Label>
           </View>
           {sc.isStart && (
             <Ticket bg={colors.peri} tilt={4} style={{ position: "absolute", top: -6, right: -4 }}>
@@ -115,6 +117,7 @@ export default function ProjectDetail() {
         </Pressable>
       ))}
       <Button label="Add room" onPress={() => router.push(`/projects/${id}/add-room`)} />
+      {project.scenes.length > 0 && <Button label="Preview tour" variant="outline" onPress={() => router.push(`/projects/${id}/tour`)} />}
 
       <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 18 }}>
         <Caps size={40}>Photos</Caps>

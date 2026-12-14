@@ -54,6 +54,7 @@ export default function RootLayout() {
           <Stack.Screen name="projects/[id]/index" options={{ ...sub, title: "" }} />
           <Stack.Screen name="projects/[id]/add-room" options={{ ...sub, title: "ADD ROOM", presentation: "modal", headerLeft: cancel }} />
           <Stack.Screen name="projects/[id]/rooms/[sceneId]" options={{ ...sub, title: "" }} />
+          <Stack.Screen name="projects/[id]/tour" options={{ ...sub, title: "TOUR PREVIEW" }} />
           <Stack.Screen name="projects/[id]/edit" options={{ ...sub, title: "EDIT PROJECT", presentation: "modal", headerLeft: cancel }} />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
