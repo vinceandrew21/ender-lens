@@ -18,7 +18,7 @@ function loadViewer() {
 export type Door = { id: string; yaw: number; pitch: number; label: string };
 export type TourRoom = { id: string; name: string; imageUrl: string; doors: { targetId: string; yaw: number; pitch: number }[] };
 type Config = { mode: "room"; src: string; doors: Door[] } | { mode: "tour"; rooms: TourRoom[]; startId: string };
-export type ViewerHandle = { go: (roomId: string) => void };
+export type ViewerHandle = { go: (roomId: string) => void; play: (on: boolean) => void };
 
 // Runs inside the web view. Kept as plain JS (no build step), so it only uses what the bundle exposes on window.PSV.
 const script = `
@@ -36,17 +36,28 @@ if (cfg.mode === "room") {
   m.addEventListener("select-marker", ({ marker }) => post({ type: "door", id: marker.id }));
 } else {
   const v = new PSV.Viewer({ ...base, defaultZoomLvl: 20, plugins: [PSV.MarkersPlugin, [PSV.VirtualTourPlugin, {
-    positionMode: "manual", renderMode: "3d", startNodeId: cfg.startId,
-    nodes: cfg.rooms.map((r) => ({ id: r.id, panorama: r.imageUrl, name: r.name, links: r.doors.map((d) => ({ nodeId: d.targetId, position: { yaw: d.yaw, pitch: d.pitch } })) })),
+    ...PSV.walkOptions(() => v), startNodeId: cfg.startId,
+    nodes: cfg.rooms.map((r) => ({ id: r.id, panorama: r.imageUrl, name: r.name, links: r.doors.map((d) => ({ nodeId: d.targetId, position: { yaw: d.yaw, pitch: d.pitch }, data: { name: cfg.rooms.find((x) => x.id === d.targetId)?.name } })) })),
   }]] });
   const tour = v.getPlugin(PSV.VirtualTourPlugin);
   tour.addEventListener("node-changed", (e) => post({ type: "room", id: e.node.id }));
-  window.go = (id) => tour.setCurrentNode(id);
+  const points = cfg.rooms.map((r) => ({ id: r.id, links: r.doors.map((d) => ({ nodeId: d.targetId, position: { yaw: d.yaw, pitch: d.pitch } })) }));
+  const seen = new Set();
+  let stop = null;
+  window.go = (id) => { stop?.(); tour.setCurrentNode(id); };
+  window.play = (on) => {
+    stop?.();
+    if (!on) return;
+    stop = PSV.playTour(v, tour, points, seen, () => { stop = null; post({ type: "stopped" }); });
+  };
 }`;
 
 const html = ({ js, css }: { js: string; css: string }, cfg: Config) => `<!doctype html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <style>${css}html,body,#v{margin:0;height:100%;background:${colors.ink}}
+.psv-virtual-tour-arrows{overflow:clip}
+.floor-ring{display:grid;place-items:center;border:0;background:none;padding:0}
+.floor-ring span{border:5px solid #fff;border-radius:50%;background:${colors.peri}bf;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .door{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .door span{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:${colors.peri};color:${colors.ink};border:3px solid #fff;font:700 22px system-ui;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .door b{background:${colors.ink};color:#fff;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;white-space:nowrap}</style>
@@ -60,11 +71,13 @@ type Props = {
   onTap?: (yaw: number, pitch: number) => void;
   onDoor?: (id: string) => void;
   onRoom?: (id: string) => void;
+  /** Play ended, or was interrupted by a touch. */
+  onStopped?: () => void;
   ref?: Ref<ViewerHandle>;
 };
 
 /** Drag to look around. "room" mode shows door markers and reports taps; "tour" mode is the client walk-through. */
-export function PanoViewer({ config, onTap, onDoor, onRoom, ref }: Props) {
+export function PanoViewer({ config, onTap, onDoor, onRoom, onStopped, ref }: Props) {
   const [code, setCode] = useState<{ js: string; css: string } | null>(null);
   const web = useRef<{ injectJavaScript: (js: string) => void }>(null);
   // The page is built once per photo/tour; later door changes are pushed in, so the view doesn't reload and lose its angle.
@@ -79,13 +92,21 @@ export function PanoViewer({ config, onTap, onDoor, onRoom, ref }: Props) {
     if (doors) web.current?.injectJavaScript(`window.setDoors && window.setDoors(${JSON.stringify(doors)}); true;`);
   }, [doors]);
 
-  useImperativeHandle(ref, () => ({ go: (id) => web.current?.injectJavaScript(`window.go && window.go(${JSON.stringify(id)}); true;`) }), []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      go: (id) => web.current?.injectJavaScript(`window.go && window.go(${JSON.stringify(id)}); true;`),
+      play: (on) => web.current?.injectJavaScript(`window.play && window.play(${on}); true;`),
+    }),
+    [],
+  );
 
   function onMessage(e: WebViewMessageEvent) {
     const m = JSON.parse(e.nativeEvent.data) as { type: string; id?: string; yaw?: number; pitch?: number };
     if (m.type === "tap") onTap?.(m.yaw!, m.pitch!);
     else if (m.type === "door") onDoor?.(m.id!);
     else if (m.type === "room") onRoom?.(m.id!);
+    else if (m.type === "stopped") onStopped?.();
   }
 
   if (!code)

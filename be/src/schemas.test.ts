@@ -42,3 +42,16 @@ test("uploadPath only resolves files inside the upload folder", async () => {
   assert.equal(uploadPath("https://evil.example/x.jpg", "uploads"), null);
   assert.equal(uploadPath(null, "uploads"), null);
 });
+
+test("matched doors never replace ones placed by hand, and skip deleted rooms", async () => {
+  const { newDoors } = await import("./placement.js");
+  const ids = new Map([["a.jpg", "A"], ["b.jpg", "B"], ["c.jpg", "C"]]);
+  const door = (from: string, to: string) => ({ from, to, yaw: 1, pitch: -0.3 });
+  const existing = [
+    { sceneId: "A", targetSceneId: "B", auto: false },
+    { sceneId: "B", targetSceneId: "C", auto: true },
+  ];
+  const rows = newDoors([door("a.jpg", "b.jpg"), door("b.jpg", "a.jpg"), door("b.jpg", "c.jpg"), door("a.jpg", "gone.jpg")], ids, existing);
+  assert.deepEqual(rows.map((r) => `${r.sceneId}>${r.targetSceneId}`), ["B>A", "B>C"]);
+  assert.ok(rows.every((r) => r.auto));
+});

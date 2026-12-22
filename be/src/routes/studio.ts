@@ -3,6 +3,7 @@ import { zValidator } from "@hono/zod-validator";
 import { nanoid } from "nanoid";
 import { auth } from "../auth.js";
 import { getStudio, prisma } from "../db.js";
+import { placementState, startPlacement } from "../placement.js";
 import { hotspotSchema, inquiryStatusSchema, projectSchema, sceneUpdateSchema, slugify } from "../schemas.js";
 import { tourInclude } from "../serialize.js";
 import { removeProjectUploads, removeUpload, saveImage } from "../storage.js";
@@ -59,6 +60,18 @@ export const studioRoutes = new Hono<Vars>()
   .post("/projects/:id/rotate-link", async (c) => {
     if (!(await ownProject(c.req.param("id"), c.var.studioId))) return c.json(notFound, 404);
     return c.json(await prisma.project.update({ where: { id: c.req.param("id") }, data: { shareToken: nanoid(24) } }));
+  })
+  // Works out where each 360 photo was taken and links them; takes minutes, so poll the GET.
+  .post("/projects/:id/place", async (c) => {
+    const id = c.req.param("id");
+    if (!(await ownProject(id, c.var.studioId))) return c.json(notFound, 404);
+    if ((await prisma.scene.count({ where: { projectId: id } })) < 2) return c.json({ error: "Add at least two 360 photos first" }, 400);
+    startPlacement(id);
+    return c.json(placementState(id), 202);
+  })
+  .get("/projects/:id/place", async (c) => {
+    const id = c.req.param("id");
+    return (await ownProject(id, c.var.studioId)) ? c.json(placementState(id)) : c.json(notFound, 404);
   })
   .post("/projects/:id/:kind{cover|floorplan}", async (c) => {
     const id = c.req.param("id");

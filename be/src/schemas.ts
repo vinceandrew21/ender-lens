@@ -37,6 +37,7 @@ export const hotspotSchema = z.object({
   targetSceneId: z.string().min(1),
   yaw: z.number().min(-Math.PI * 2).max(Math.PI * 2),
   pitch: z.number().min(-Math.PI / 2).max(Math.PI / 2),
+  auto: z.boolean().optional(),
 });
 
 export const inquiryStatusSchema = z.object({ status: z.enum(["new", "contacted", "booked", "closed"]) });

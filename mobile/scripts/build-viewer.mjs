@@ -1,5 +1,5 @@
 // Builds Photo Sphere Viewer + three.js into one script the 360 web view inlines, so previews work offline.
-// Run after bumping either package: pnpm build:viewer
+// Run after bumping either package or editing web/lib/tour-motion.ts: pnpm build:viewer
 import { build } from "esbuild";
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -7,7 +7,8 @@ const js = await build({
   stdin: {
     contents: `export { Viewer } from "@photo-sphere-viewer/core";
 export { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
-export { VirtualTourPlugin } from "@photo-sphere-viewer/virtual-tour-plugin";`,
+export { VirtualTourPlugin } from "@photo-sphere-viewer/virtual-tour-plugin";
+export { playTour, walkOptions } from "../web/lib/tour-motion.ts";`,
     resolveDir: process.cwd(),
   },
   bundle: true,

@@ -120,6 +120,10 @@ model Scene {
   // Position on the floor plan, 0..1 of width/height.
   mapX      Float?
   mapY      Float?
+  // Where the camera stood, worked out by matching the photos (placement/). Seen from above, no real-world unit;
+  // null = not placed.
+  posX      Float?
+  posY      Float?
   hotspots  Hotspot[] @relation("from")
   incoming  Hotspot[] @relation("to")
 }
@@ -132,6 +136,8 @@ model Hotspot {
   target        Scene  @relation("to", fields: [targetSceneId], references: [id], onDelete: Cascade)
   yaw           Float
   pitch         Float
+  // Placed or guessed by the app rather than by hand; replaced when the photos are matched.
+  auto          Boolean @default(false)
 }
 
 model Inquiry {

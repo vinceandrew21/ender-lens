@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { ArrowSquareOut, Star, Trash } from "@phosphor-icons/react";
 import { FloorPlan } from "@/components/floor-plan";
 import { ShareBox } from "@/components/share-box";
-import { studio, upload, type StudioProject, type StudioScene } from "@/lib/studio";
+import { studio, upload, type Placement, type StudioProject, type StudioScene } from "@/lib/studio";
 
 const LinkEditor = dynamic(() => import("@/components/link-editor").then((m) => m.LinkEditor), {
   ssr: false,
@@ -28,6 +28,20 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
   const reload = useCallback(() => studio<StudioProject>(`/projects/${id}`).then(setP, (e) => setError(e.message)), [id]);
   useEffect(() => void reload(), [reload]);
 
+  // Matching the photos takes minutes on the server; check on it until it ends, also after a page reload.
+  const [placement, setPlacement] = useState<Placement>({ status: "idle" });
+  useEffect(() => void studio<Placement>(`/projects/${id}/place`).then(setPlacement, () => {}), [id]);
+  useEffect(() => {
+    if (placement.status !== "running") return;
+    const timer = setInterval(async () => {
+      const next = await studio<Placement>(`/projects/${id}/place`).catch(() => null);
+      if (!next || next.status === "running") return;
+      setPlacement(next);
+      if (next.status === "done") reload();
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [placement.status, id, reload]);
+
   // Runs an API action with a busy label and error message, then refreshes the project.
   const run = async (label: string, fn: () => Promise<unknown>) => {
     setBusy(label);
@@ -45,6 +59,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
   if (!p) return error ? <p role="alert" className="text-red-600">{error}</p> : <div className="h-64 animate-pulse rounded-2xl bg-line/60" />;
 
   const room = p.scenes.find((s) => s.id === roomId) ?? p.scenes[0];
+  const placed = p.scenes.filter((s) => s.posX != null).length;
   const patch = (json: Partial<StudioProject>) => run("Saving", () => studio(`/projects/${id}`, { method: "PATCH", json }));
   const patchScene = (s: StudioScene, json: Partial<StudioScene>) => run("Saving", () => studio(`/scenes/${s.id}`, { method: "PATCH", json }));
 
@@ -115,6 +130,28 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
               </form>
             </div>
 
+            {p.scenes.length > 1 && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-paper p-4">
+                <p role="status" className="max-w-md text-sm text-muted">
+                  {placement.status === "running"
+                    ? "Working out where each photo was taken. This takes a few minutes; you can leave this page."
+                    : placement.status === "failed"
+                      ? placement.error
+                      : placed === 0
+                        ? "Match the photos to place every arrow automatically. Arrows you added by hand stay as they are."
+                        : placed === p.scenes.length
+                          ? `All ${placed} photos placed.`
+                          : `${placed} of ${p.scenes.length} photos placed. The ones marked "not placed" were too far from the others: take one in between, or add their arrows by hand.`}
+                </p>
+                <button
+                  disabled={!!busy || placement.status === "running"}
+                  onClick={() => run("Starting", async () => setPlacement(await studio<Placement>(`/projects/${id}/place`, { method: "POST" })))}
+                  className="btn-primary rounded-full px-4 py-1.5 text-sm font-medium disabled:opacity-60"
+                >
+                  {placement.status === "running" ? "Placing…" : placed ? "Place again" : "Place arrows automatically"}
+                </button>
+              </div>
+            )}
             {p.scenes.length > 0 && room && (
               <>
                 <ul className="mt-5 flex flex-wrap gap-2">
@@ -128,6 +165,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
                         {s.isStart && <Star size={12} weight="fill" aria-label="Start room" />}
                         {s.name}
                         <span className="font-mono text-[10px] opacity-60">{s.hotspots.length}→</span>
+                        {placed > 0 && s.posX == null && <span className="font-mono text-[10px]">not placed</span>}
                       </button>
                     </li>
                   ))}

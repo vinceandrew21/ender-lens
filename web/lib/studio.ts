@@ -2,7 +2,7 @@
 
 import type { Hotspot, Photo } from "./api";
 
-export type StudioScene = { id: string; name: string; imageUrl: string; isStart: boolean; sort: number; mapX: number | null; mapY: number | null; hotspots: Hotspot[] };
+export type StudioScene = { id: string; name: string; imageUrl: string; isStart: boolean; sort: number; mapX: number | null; mapY: number | null; posX: number | null; hotspots: Hotspot[] };
 export type StudioProject = {
   id: string;
   slug: string;
@@ -22,6 +22,7 @@ export type StudioProject = {
   scenes: StudioScene[];
   _count?: { scenes: number; photos: number };
 };
+export type Placement = { status: "idle" | "running" | "done" | "failed"; error?: string };
 export type Inquiry = { id: string; name: string; contact: string; service: string | null; propertyCity: string | null; preferredDate: string | null; message: string | null; status: string; createdAt: string };
 
 /** Calls the studio API; on an expired session it sends the user to the login page. */

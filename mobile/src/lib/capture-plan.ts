@@ -33,8 +33,8 @@ export type PlannedDoor = { id: string; from: string; to: string; yaw: number; p
 
 /**
  * Each "walked in from" link becomes two doors: ahead in the previous room, behind you in the new one.
- * shortcut: the camera's heading isn't known yet, so doors sit straight ahead / behind; touch them up in the room screen.
- * Upgrade with the X3's gyro data once the SDK is in.
+ * The camera's heading isn't known yet, so these are guesses (straight ahead / behind) that keep the tour walkable until
+ * the server has matched the photos and replaces them.
  */
 export function plannedDoors(rooms: CapturedRoom[]): PlannedDoor[] {
   const keys = new Set(rooms.map((r) => r.key));

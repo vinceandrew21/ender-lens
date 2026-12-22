@@ -15,6 +15,7 @@ export default function Tour() {
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
   const viewer = useRef<ViewerHandle>(null);
+  const [playing, setPlaying] = useState(false);
   const [showPlan, setShowPlan] = useState(true);
 
   useEffect(() => {
@@ -44,6 +45,7 @@ export default function Tour() {
           rooms: project.scenes.map((x) => ({ id: x.id, name: x.name, imageUrl: x.imageUrl, doors: x.hotspots.map((h) => ({ targetId: h.targetSceneId, yaw: h.yaw, pitch: h.pitch })) })),
         }}
         onRoom={setCurrent}
+        onStopped={() => setPlaying(false)}
       />
       <SafeAreaView edges={["bottom"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingBottom: 8, gap: 8 }}>
         {plan && (
@@ -57,6 +59,18 @@ export default function Tour() {
               </View>
             )}
           </View>
+        )}
+        {linked && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              viewer.current?.play(!playing);
+              setPlaying(!playing);
+            }}
+            style={{ alignSelf: "flex-start", marginLeft: 14, backgroundColor: colors.peri, paddingHorizontal: 16, paddingVertical: 10 }}
+          >
+            <Text style={{ fontFamily: fonts.caps, fontSize: 20, textTransform: "uppercase", color: colors.ink }}>{playing ? "❚❚ Pause" : "▶\uFE0E Play tour"}</Text>
+          </Pressable>
         )}
         {!linked && <Label color={colors.lilac} style={{ paddingHorizontal: 14 }}>[ No doors yet · add them in each room ]</Label>}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, paddingHorizontal: 14 }}>

@@ -9,5 +9,7 @@ export const env = z
     WEB_ORIGIN: z.string().url(),
     PORT: z.coerce.number().default(4000),
     UPLOAD_DIR: z.string().default("uploads"),
+    // Python with placement/requirements.txt installed.
+    PLACEMENT_PYTHON: z.string().default("placement/.venv/bin/python"),
   })
   .parse(process.env);

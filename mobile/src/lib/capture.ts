@@ -49,8 +49,11 @@ export async function uploadSession(projectId: string, start: Session, onProgres
   for (const d of plannedDoors(session.rooms)) {
     if (session.doorsDone.includes(d.id)) continue;
     onProgress("Linking rooms", 1);
-    await api(`/api/studio/scenes/${ids[d.from]}/hotspots`, { method: "POST", json: { targetSceneId: ids[d.to], yaw: d.yaw, pitch: d.pitch } });
+    await api(`/api/studio/scenes/${ids[d.from]}/hotspots`, { method: "POST", json: { targetSceneId: ids[d.to], yaw: d.yaw, pitch: d.pitch, auto: true } });
     session.doorsDone.push(d.id);
     await saveSession(projectId, session);
   }
+  // Swaps the guessed doors for matched ones in the background. The tour already works without it, so a failure here
+  // must not fail the upload; it can be started again from the studio website.
+  if (session.rooms.length > 1) await api(`/api/studio/projects/${projectId}/place`, { method: "POST" }).catch(() => {});
 }
